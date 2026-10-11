@@ -28,6 +28,34 @@ TR1 (PNP) e TR2 (NPN di potenza) sono collegati in **Darlington complementare**:
 
 Per una plafoniera normale (5–10 W, cioè 0,4–0,8 A) il **TIP41C** è più che sufficiente e non serve aletta. Se la stessa linea alimenta più luci (abitacolo, specchietti, bagagliaio) e la corrente supera 1,5–2 A, usa un **TIP33C** e fissalo a una piccola aletta.
 
+## Collegamenti elettrici
+
+![Schema elettrico](schema/schema_luci_cortesia.png)
+
+TR1 (PNP) e TR2 (NPN di potenza) sono collegati in **Darlington complementare**: il collettore di TR1 pilota la base di TR2, e TR2 è messo **in parallelo all'interruttore della portiera**. Quando TR2 conduce, per la lampada è come se la portiera fosse ancora aperta.
+
+### Montaggio sulla millefori (circa 3 × 4 cm), dal componente più basso al più alto
+
+1. **R1 e R2**.
+2. **DS1** con la fascetta del catodo rivolta verso il punto **A** (il filo che va alla lampada).
+3. **C1** rispettando la polarità: **+** verso R1/R2, **−** a massa.
+4. **TR1 (BC557B)** — lato piatto davanti, piedini in basso, da sinistra: **C – B – E**.
+5. **Morsettiera** a due poli per i fili A e B.
+6. **TR2 (TIP41C)** — scritta davanti, piedini in basso, da sinistra: **B – C – E**. Piega i piedini a “L” a 5 mm dal corpo e fissalo con vite M3 e dado.
+
+Controlla sempre il datasheet dei transistor che hai in mano: alcuni equivalenti hanno piedinatura diversa.
+
+### Collegamento in auto
+
+| Morsetto | Va collegato a |
+|---|---|
+| **B** | massa della carrozzeria (punto ben pulito) |
+| **A** | filo tra interruttore della portiera e lampada della plafoniera (quello che va a massa a portiera aperta) |
+
+- ⚠️ **Invertendo A e B i transistor si danneggiano.** Prima di collegare misura con il tester: a portiera **chiusa** il filo per A deve avere circa **+12 V** verso massa, a portiera **aperta** **0 V**.
+- Prova al banco: alimentatore 12 V, lampadina 5 W e un pulsante al posto dell'interruttore della portiera. Rilasciando il pulsante la lampadina deve restare accesa e spegnersi lentamente.
+- Isola le saldature con guaina termorestringente e tieni la basetta lontana da parti metalliche.
+
 ## Contenuto del repository
 
 | Percorso | Descrizione |
