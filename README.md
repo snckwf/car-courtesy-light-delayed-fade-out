@@ -5,7 +5,7 @@
 >
 > Altri progetti di elettronica, Arduino, ESP32, Home Assistant e stampa 3D su **[www.emgi.it](https://www.emgi.it)**
 
-![Luci di cortesia per auto con spegnimento ritardato e dissolvenza](immagini/cover-luci-cortesia-auto.png)
+![Luci di cortesia per auto con spegnimento ritardato e dissolvenza](immagini/copertina-3d.jpg)
 
 Sali in macchina, chiudi la portiera e la plafoniera si spegne di colpo: proprio quando devi infilare la chiave, allacciare la cintura o cercare qualcosa nel cruscotto. Con **due transistor, due resistenze, un diodo e un condensatore** si ottiene lo spegnimento ritardato: dopo la chiusura della portiera la luce resta accesa e si **affievolisce gradualmente**, spegnendosi del tutto dopo circa **10 secondi**. Il circuito si collega con due soli fili e a riposo non consuma nulla.
 
