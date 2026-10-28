@@ -1,88 +1,82 @@
-# Luci di cortesia per auto con spegnimento ritardato e dissolvenza
+# Car courtesy light with delayed switch-off and fade-out
 
-> 📖 **Articolo completo con schema, foto e spiegazioni passo passo:**  
-> **[Luci di cortesia per auto con spegnimento ritardato e dissolvenza – www.emgi.it](https://www.emgi.it/2026/10/05/luci-cortesia-auto-spegnimento-ritardato/)**
+> 📖 **Full article with schematic, photos and step-by-step explanations (in Italian):**  
+> **[Car courtesy light with delayed switch-off and fade-out – www.emgi.it](https://www.emgi.it/2026/10/05/luci-cortesia-auto-spegnimento-ritardato/)**
 >
-> Altri progetti di elettronica, Arduino, ESP32, Home Assistant e stampa 3D su **[www.emgi.it](https://www.emgi.it)**
+> More electronics, Arduino, ESP32, Home Assistant and 3D printing projects at **[www.emgi.it](https://www.emgi.it)**
 
-![Luci di cortesia per auto con spegnimento ritardato e dissolvenza](immagini/copertina-3d.jpg)
+![Car courtesy light with delayed switch-off and fade-out](images/cover-3d.jpg)
 
-Sali in macchina, chiudi la portiera e la plafoniera si spegne di colpo: proprio quando devi infilare la chiave, allacciare la cintura o cercare qualcosa nel cruscotto. Con **due transistor, due resistenze, un diodo e un condensatore** si ottiene lo spegnimento ritardato: dopo la chiusura della portiera la luce resta accesa e si **affievolisce gradualmente**, spegnendosi del tutto dopo circa **10 secondi**. Il circuito si collega con due soli fili e a riposo non consuma nulla.
+You get in the car, close the door and the dome light goes off instantly: exactly when you need to find the ignition, fasten your seat belt or look for something on the dashboard. With **two transistors, two resistors, a diode and a capacitor** you get a delayed switch-off: after the door is closed the light stays on and **fades out gradually**, going completely dark after about **10 seconds**. The circuit connects with just two wires and draws no current at rest.
 
-TR1 (PNP) e TR2 (NPN di potenza) sono collegati in **Darlington complementare**: il collettore di TR1 pilota la base di TR2, e TR2 è messo **in parallelo all’interruttore della portiera**. Quando TR2 conduce, per la lampada è come se la portiera fosse ancora aperta.
+TR1 (PNP) and TR2 (power NPN) form a **complementary Darlington pair**: TR1's collector drives TR2's base, and TR2 is wired **in parallel with the door switch**. While TR2 conducts, the lamp behaves as if the door were still open.
 
-## Componenti e costo
+## Parts and cost
 
-| Rif. | Componente | Prezzo indicativo |
+| Ref. | Component | Approx. price |
 |---|---|---|
-| R1 | Resistenza 10 kΩ 1/4 W | 0,05 € |
-| R2 | Resistenza 1 kΩ 1/4 W | 0,05 € |
-| C1 | Elettrolitico 100 µF 25 V | 0,20 € |
-| DS1 | Diodo 1N4007 | 0,10 € |
-| TR1 | BC557B (PNP) – va bene anche BC327 | 0,15 € |
-| TR2 | TIP41C (NPN, TO-220) – oppure TIP33C se vuoi più margine | 0,50 € (TIP33C 1,50–3 €) |
-| — | Morsettiera 2 poli passo 5 mm | 0,30 € |
-| — | Basetta millefori ~ 5 × 7 cm (ne basta un pezzo) | 0,50–1 € |
-| — | Vite M3 + dado, guaina termorestringente | 0,10 € |
-|  | **Totale** | **circa 2–5 €** |
+| R1 | 10 kΩ 1/4 W resistor | €0.05 |
+| R2 | 1 kΩ 1/4 W resistor | €0.05 |
+| C1 | 100 µF 25 V electrolytic | €0.20 |
+| DS1 | 1N4007 diode | €0.10 |
+| TR1 | BC557B (PNP) – a BC327 also works | €0.15 |
+| TR2 | TIP41C (NPN, TO-220) – or TIP33C for more headroom | €0.50 (TIP33C €1.50–3) |
+| — | 2-way screw terminal, 5 mm pitch | €0.30 |
+| — | Perfboard ~5 × 7 cm (a small piece is enough) | €0.50–1 |
+| — | M3 screw + nut, heat-shrink tubing | €0.10 |
+|  | **Total** | **about €2–5** |
 
-Per una plafoniera normale (5–10 W, cioè 0,4–0,8 A) il **TIP41C** è più che sufficiente e non serve aletta. Se la stessa linea alimenta più luci (abitacolo, specchietti, bagagliaio) e la corrente supera 1,5–2 A, usa un **TIP33C** e fissalo a una piccola aletta.
+For a normal dome light (5–10 W, i.e. 0.4–0.8 A) the **TIP41C** is more than enough and needs no heatsink. If the same line feeds several lights (cabin, vanity mirrors, boot) and the current exceeds 1.5–2 A, use a **TIP33C** fixed to a small heatsink.
 
-## Collegamenti elettrici
+## Wiring
 
-![Schema elettrico](schema/schema_luci_cortesia.png)
+![Schematic](schematic/courtesy_light_schematic.png)
 
-TR1 (PNP) e TR2 (NPN di potenza) sono collegati in **Darlington complementare**: il collettore di TR1 pilota la base di TR2, e TR2 è messo **in parallelo all'interruttore della portiera**. Quando TR2 conduce, per la lampada è come se la portiera fosse ancora aperta.
+TR1 (PNP) and TR2 (power NPN) form a **complementary Darlington pair**: TR1's collector drives TR2's base, and TR2 is wired **in parallel with the door switch**. While TR2 conducts, the lamp behaves as if the door were still open.
 
-### Montaggio sulla millefori (circa 3 × 4 cm), dal componente più basso al più alto
+### Assembly on perfboard (about 3 × 4 cm), from the lowest to the tallest part
 
-1. **R1 e R2**.
-2. **DS1** con la fascetta del catodo rivolta verso il punto **A** (il filo che va alla lampada).
-3. **C1** rispettando la polarità: **+** verso R1/R2, **−** a massa.
-4. **TR1 (BC557B)** — lato piatto davanti, piedini in basso, da sinistra: **C – B – E**.
-5. **Morsettiera** a due poli per i fili A e B.
-6. **TR2 (TIP41C)** — scritta davanti, piedini in basso, da sinistra: **B – C – E**. Piega i piedini a “L” a 5 mm dal corpo e fissalo con vite M3 e dado.
+1. **R1 and R2**.
+2. **DS1** with the cathode band facing point **A** (the wire going to the lamp).
+3. **C1** observing polarity: **+** towards R1/R2, **−** to ground.
+4. **TR1 (BC557B)** — flat side facing you, leads down, from the left: **C – B – E**.
+5. Two-way **screw terminal** for wires A and B.
+6. **TR2 (TIP41C)** — printed side facing you, leads down, from the left: **B – C – E**. Bend the leads into an "L" 5 mm from the body and secure it with an M3 screw and nut.
 
-Controlla sempre il datasheet dei transistor che hai in mano: alcuni equivalenti hanno piedinatura diversa.
+Always check the datasheet of the transistors you actually have: some equivalents have a different pinout.
 
-### Collegamento in auto
+### Connecting it in the car
 
-| Morsetto | Va collegato a |
+| Terminal | Connect to |
 |---|---|
-| **B** | massa della carrozzeria (punto ben pulito) |
-| **A** | filo tra interruttore della portiera e lampada della plafoniera (quello che va a massa a portiera aperta) |
+| **B** | chassis ground (a clean bare-metal point) |
+| **A** | the wire between the door switch and the dome lamp (the one that goes to ground when the door is open) |
 
-- ⚠️ **Invertendo A e B i transistor si danneggiano.** Prima di collegare misura con il tester: a portiera **chiusa** il filo per A deve avere circa **+12 V** verso massa, a portiera **aperta** **0 V**.
-- Prova al banco: alimentatore 12 V, lampadina 5 W e un pulsante al posto dell'interruttore della portiera. Rilasciando il pulsante la lampadina deve restare accesa e spegnersi lentamente.
-- Isola le saldature con guaina termorestringente e tieni la basetta lontana da parti metalliche.
+- ⚠️ **Swapping A and B damages the transistors.** Measure with a multimeter before connecting: with the door **closed** wire A must read about **+12 V** to ground, with the door **open** **0 V**.
+- Bench test: 12 V power supply, a 5 W bulb and a push button in place of the door switch. When you release the button the bulb must stay on and fade out slowly.
+- Insulate the solder joints with heat-shrink tubing and keep the board away from metal parts.
 
-## Contenuto del repository
+## Repository contents
 
-| Percorso | Descrizione |
+| Path | Description |
 |---|---|
-| `schema/schema_luci_cortesia.svg` | Schema elettrico |
-| `schema/schema_luci_cortesia.png` | Schema elettrico |
-| `simulazione/luci_cortesia_auto.circuitjs.txt` | Circuito per il simulatore CircuitJS |
-| `immagini/` | Foto e immagini dell'articolo |
+| `schematic/courtesy_light_schematic.svg` | Schematic (vector) |
+| `schematic/courtesy_light_schematic.png` | Schematic (image) |
+| `simulation/courtesy_light.circuitjs.txt` | Circuit for the CircuitJS simulator |
+| `images/` | Photos and images |
 
-## Come si usa
+## How to use it
 
-1. Lo schema è in [`schema/`](schema) (SVG e PNG).
-2. Il file [`simulazione/luci_cortesia_auto.circuitjs.txt`](simulazione) si importa in [CircuitJS](https://www.falstad.com/circuit/circuitjs.html) da *File → Import From Text* per simulare il circuito.
-3. Componenti, montaggio su millefori e collegamento in auto sono spiegati passo passo nell'articolo.
+1. The schematic is in [`schematic/`](schematic) (SVG and PNG).
+2. Import [`simulation/courtesy_light.circuitjs.txt`](simulation) into [CircuitJS](https://www.falstad.com/circuit/circuitjs.html) via *File → Import From Text* to simulate the circuit; click the door switch to open/close it.
+3. Parts, perfboard assembly and car installation are explained step by step in the article.
 
-Schema dei collegamenti, dettagli e risoluzione dei problemi: **[articolo su www.emgi.it](https://www.emgi.it/2026/10/05/luci-cortesia-auto-spegnimento-ritardato/)**.
+Wiring diagram, details and troubleshooting: **[article on www.emgi.it](https://www.emgi.it/2026/10/05/luci-cortesia-auto-spegnimento-ritardato/)** (in Italian).
 
-## Immagini
+## License
 
-<p>
-<img src="immagini/schema_luci_cortesia.png" width="32%">
-</p>
-
-## Licenza
-
-- Schemi, simulazione e immagini: [CC BY-SA 4.0](LICENSE)
+- Schematics, simulation and images: [CC BY-SA 4.0](LICENSE)
 
 ---
 
-**Autore:** Massimiliano Sandrin – **[eMGi.it](https://www.emgi.it)** · Domande e commenti sotto l'[articolo sul sito](https://www.emgi.it/2026/10/05/luci-cortesia-auto-spegnimento-ritardato/).
+**Author:** Massimiliano Sandrin – **[eMGi.it](https://www.emgi.it)** · Questions and comments below the [article on the website](https://www.emgi.it/2026/10/05/luci-cortesia-auto-spegnimento-ritardato/).

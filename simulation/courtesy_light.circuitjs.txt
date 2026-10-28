@@ -29,7 +29,7 @@ x 104 312 170 315 4 12 R2
 x 48 404 90 407 4 12 C1
 x 216 296 276 299 4 12 TR1
 x 296 372 360 375 4 12 TR2
-x 420 150 520 153 4 12 Lampada\s5W
-x 420 330 560 333 4 12 Interruttore\sportiera
-x 420 350 600 353 4 11 (clicca\sper\saprire/chiudere)
-x 96 40 380 43 4 16 Luci\sdi\scortesia\sa\sspegnimento\sritardato
+x 420 150 520 153 4 12 Lamp\s5W
+x 420 330 560 333 4 12 Door\sswitch
+x 420 350 600 353 4 11 (click\sto\sopen/close)
+x 96 40 380 43 4 16 Delayed-off\scourtesy\slight
