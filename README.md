@@ -56,6 +56,12 @@ Always check the datasheet of the transistors you actually have: some equivalent
 - Bench test: 12 V power supply, a 5 W bulb and a push button in place of the door switch. When you release the button the bulb must stay on and fade out slowly.
 - Insulate the solder joints with heat-shrink tubing and keep the board away from metal parts.
 
+## Breadboard
+
+![Breadboard layout of the bench test](images/luci_cortesia_auto_breadboard.png)
+
+*Bench test layout: a pushbutton replaces the door switch and a 12 V 5 W bulb replaces the dome light. Created with Fritzing.*
+
 ## Repository contents
 
 | Path | Description |
